@@ -1,7 +1,6 @@
 from xmlrpc.server import SimpleXMLRPCServer
 import datetime
 
-# Memória (estado) do Painel UV
 intensidade_atual = 0
 espectro_atual = "Branco"
 
@@ -26,7 +25,6 @@ def gerar_relatorio():
     }
     return relatorio
 
-# ATENÇÃO AQUI: Porta 8001 para simular um computador diferente
 servidor = SimpleXMLRPCServer(("localhost", 8001))
 print("Servidor de Iluminação UV aguardando conexões na porta 8001...")
 

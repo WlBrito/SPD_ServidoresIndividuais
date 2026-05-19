@@ -1,7 +1,6 @@
 from xmlrpc.server import SimpleXMLRPCServer
 import datetime
 
-# Memória (estado) do Climatizador
 temperatura_atual = 25.0
 exaustores_abertos = False
 
@@ -28,7 +27,6 @@ def gerar_relatorio():
     }
     return relatorio
 
-# Porta 8002 para simular o terceiro computador
 servidor = SimpleXMLRPCServer(("localhost", 8002))
 print("Servidor do Climatizador aguardando conexões na porta 8002...")
 

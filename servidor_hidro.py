@@ -1,5 +1,5 @@
 from xmlrpc.server import SimpleXMLRPCServer
-import datetime # Importando para pegar a hora atual
+import datetime
 
 nivel_agua = 100
 
@@ -13,11 +13,9 @@ def checar_nivel_agua():
     print("[SISTEMA] Alguém checou o nível da água.")
     return f"Nível de água atual no tanque: {nivel_agua}%"
 
-# NOVA FUNÇÃO: O Diferencial do Relatório
 def gerar_relatorio():
     print("[SISTEMA] Gerando relatório diário...")
     
-    # Criamos um Dicionário simulando o "Objeto Relatório"
     relatorio = {
         "setor": "Hidropônico",
         "status": f"Operacional. Nível do tanque: {nivel_agua}%",
@@ -25,11 +23,10 @@ def gerar_relatorio():
     }
     return relatorio
 
-# Configuração do servidor
+
 servidor = SimpleXMLRPCServer(("localhost", 8000))
 print("Servidor do Setor Hidropônico aguardando conexões na porta 8000...")
 
-# Registrando TODAS as funções
 servidor.register_function(ativar_irrigacao, "ativar_irrigacao")
 servidor.register_function(checar_nivel_agua, "checar_nivel_agua")
 servidor.register_function(gerar_relatorio, "gerar_relatorio") # Registrando a nova
